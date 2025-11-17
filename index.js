@@ -1,5 +1,6 @@
-import express from 'express'
 import dotenv from 'dotenv'
+dotenv.config();
+import express from 'express'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
 import routes from './routes/index.js';
@@ -11,14 +12,14 @@ dbConnect();
 //
 const app = express();
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "100mb" }));
+app.use(express.urlencoded({ limit: "100mb", extended: true }));
 app.use(cookieParser());
 
 
 app.use(cors({
-  origin: "http://localhost:5173", // your frontend URL
-  credentials: true // VERY IMPORTANT for cookies/sessions
+  origin: "http://localhost:5173",
+  credentials: true 
 }));
 
 
